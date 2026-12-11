@@ -156,3 +156,16 @@ tests/test_drift.py
 examples/demo.py
 .github/workflows/ci.yml
 ```
+
+## `compare` output options
+
+By default, `driftwatch compare` prints a plain-text table with the overall verdict and one row per feature.
+
+- `--json` — print the result as JSON instead of the table. Useful for scripts and CI, e.g. piping the output to `jq`.
+- `--out <path>` — also write a Markdown report to the given path. The table (or JSON, if `--json` is also given) is still printed, and DriftWatch reports where the file was written.
+
+```bash
+driftwatch compare reference.csv current.csv --json
+driftwatch compare reference.csv current.csv --out drift-report.md
+driftwatch compare reference.csv current.csv --json --out drift-report.md
+```
